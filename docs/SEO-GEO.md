@@ -36,3 +36,13 @@ Vercel Analytics는 실제 방문 분석용으로 연결합니다. 제공된 sch
 - Google Analytics 사전 설정: https://developers.google.com/analytics/devguides/collection/ga4
 
 llms.txt와 별도 AI 크롤러 그룹은 사이트의 정보를 안내하는 보완입니다. 특정 AI의 인용·추천이나 검색 순위를 보장하지 않습니다. Google은 Organization을 반드시 모든 페이지에 넣으라고 요구하지 않으므로 공통 제공은 이 사이트의 일관성·진단 개선을 위한 구현 선택입니다.
+
+## 2026-12-27 검색용 초록색 아이콘 보완
+
+- 기존 초록색 맨써 디자인과 안정된 파일 주소를 유지한다. ICO의 16·32·48px와 브라우저용 SVG는 그대로 제공하고, 검색용 래스터 아이콘은 기존 `/apple-touch-icon.png` 180×180 PNG를 명시한다.
+- 공통 SEO 처리가 이전 빌드의 `data-company-icon`을 만나도 최신 선언으로 갱신하도록 했다. 반복 처리 시 아이콘 링크가 중복되지 않는다.
+- 작업 전 홈페이지·ICO·PNG·SVG·robots.txt가 모두 HTTP 200이었으며 Googlebot 이미지 접근을 막는 robots 규칙은 없다. 검색 결과의 기본 아이콘만으로 파일 누락이나 색인 실패라고 단정하지 않는다.
+- Google Search Console의 maenswer.kr 도메인 속성에서 `https://maenswer.kr/`의 ‘URL이 Google에 등록되어 있음’과 ‘페이지 색인이 생성됨’을 확인했다. 배포 후 같은 URL의 재수집을 요청하는 절차로 진행한다.
+- Google은 PNG·ICO 등의 검색 파비콘 형식을 지원하며, 48px보다 큰 정사각형 이미지를 권장한다. 검색 아이콘의 재처리는 며칠에서 몇 주가 걸릴 수 있고 표시가 보장되지는 않는다. 즉시 바뀌었다고 안내하지 않는다.
+- `npm test` 23개와 `npm run build` 통과.
+- 공식 근거: https://developers.google.com/search/docs/appearance/favicon-in-search?hl=ko

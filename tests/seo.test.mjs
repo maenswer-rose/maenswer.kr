@@ -31,6 +31,12 @@ test('home, published articles and news use the company domain consistently',()=
   const twice=enhanceSeo(enhanceSeo(homeTemplate,{pathname:'/'}),{pathname:'/'});
   assert.equal((twice.match(/data-common-schema/g)||[]).length,1);
   assert.equal((twice.match(/rel="describedby"/g)||[]).length,1);
+  const previousIcons=homeTemplate.replace('</head>','<link data-company-icon rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32"></head>');
+  const updatedIcons=enhanceSeo(enhanceSeo(previousIcons,{pathname:'/'}),{pathname:'/'});
+  assert.equal((updatedIcons.match(/data-company-icon/g)||[]).length,1);
+  assert.match(updatedIcons,/<link data-company-icon rel="icon" type="image\/png" href="\/apple-touch-icon.png" sizes="180x180">/);
+  assert.ok(!updatedIcons.includes('href="/favicon-32.png"'));
+  assert.equal((updatedIcons.match(/type="image\/svg\+xml"/g)||[]).length,1);
   const migrated=enhanceSeo('<html><head><title>회사 소개</title><link rel="canonical" href="https://maenswercom.vercel.app/company/"></head><body></body></html>');
   assert.ok(migrated.includes('<link rel="canonical" href="https://maenswer.kr/company/">'));
 });
