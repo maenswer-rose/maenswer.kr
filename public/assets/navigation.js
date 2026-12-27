@@ -21,10 +21,22 @@ const menus=[{"label":"맨써소개","items":[["맨써컴퍼니 소개","/#about
     groups.forEach(group=>{
       const trigger=group.querySelector('.nav-trigger');
       group.addEventListener('pointerenter',event=>{if(desktop.matches&&event.pointerType==='mouse')openGroup(group);});
-      group.addEventListener('pointerleave',event=>{if(desktop.matches&&event.pointerType==='mouse')closeGroup(group);});
+      group.addEventListener('pointerleave',event=>{
+        if(desktop.matches&&event.pointerType==='mouse')setTimeout(()=>{
+          if(!group.matches(':hover')&&!group.contains(document.activeElement))closeGroup(group);
+        },180);
+      });
       group.addEventListener('focusin',()=>{if(desktop.matches)openGroup(group);});
-      group.addEventListener('focusout',()=>{if(desktop.matches)queueMicrotask(()=>{if(!group.contains(document.activeElement))closeGroup(group);});});
-      trigger.addEventListener('click',()=>{if(trigger.getAttribute('aria-expanded')==='true')closeGroup(group);else openGroup(group);});
+      group.addEventListener('focusout',event=>{
+        // Do not hide a dropdown between pointer down, focus transfer and link click.
+        if(desktop.matches&&event.relatedTarget&&!group.contains(event.relatedTarget))setTimeout(()=>{
+          if(!group.matches(':hover')&&!group.contains(document.activeElement))closeGroup(group);
+        },180);
+      });
+      trigger.addEventListener('click',event=>{
+        if(desktop.matches&&event.detail>0){openGroup(group);return;}
+        if(trigger.getAttribute('aria-expanded')==='true')closeGroup(group);else openGroup(group);
+      });
       trigger.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();openGroup(group);group.querySelector('.dropdown a').focus();}});
     });
     mobileToggle.addEventListener('click',()=>{const open=header.dataset.mobileOpen==='true';if(open){closeMobile();}else{header.dataset.mobileOpen='true';mobileToggle.setAttribute('aria-expanded','true');mobileToggle.setAttribute('aria-label','전체 메뉴 닫기');document.body.classList.add('mobile-menu-open');}});

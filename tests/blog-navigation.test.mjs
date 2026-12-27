@@ -39,7 +39,7 @@ function simulate({desktop=false,initial='https://maenswer.kr/'}={}){
   const document={getElementById:id=>({'site-header':header,'main-nav':nav,'mobile-toggle':toggle,'blog-posts':{scrollIntoView:()=>scrolls.push(true)}}[id]||null),body:{classList:classes},activeElement:null,addEventListener(){}};
   vm.runInNewContext(code,{window:{matchMedia:()=>({matches:desktop,addEventListener(){}})},document,location,URL,URLSearchParams,queueMicrotask});
   const group=groups[menus.findIndex(m=>m.label==='블로그')];
-  group.listeners.get('focusout')();
+  group.listeners.get('focusout')({relatedTarget:null});
   function click(href){
     let prevented=false;
     const link={href:new URL(href,root).href,hasAttribute:()=>true};
@@ -52,7 +52,7 @@ test('mobile menu opens matching category links; focus loss cannot swallow a tou
   const {nav,header,navigated,group,click}=simulate();
   assert.ok(nav.innerHTML.includes('blog-menu-topic'));
   // Mobile focusout must not collapse the open group before native link activation.
-  group.trigger.setAttribute('aria-expanded','true');group.dropdown.hidden=false;group.listeners.get('focusout')();
+  group.trigger.setAttribute('aria-expanded','true');group.dropdown.hidden=false;group.listeners.get('focusout')({relatedTarget:null});
   assert.equal(group.trigger.getAttribute('aria-expanded'),'true');assert.equal(group.dropdown.hidden,false);
   click('/blog/?category=space&topic=virtual#blog-posts');
   assert.equal(header.dataset.mobileOpen,'false');
@@ -60,6 +60,8 @@ test('mobile menu opens matching category links; focus loss cannot swallow a tou
 });
 test('desktop activation and reselecting the current category use the real destination',()=>{
   const d=simulate({desktop:true});
+  d.group.trigger.setAttribute('aria-expanded','true');d.group.dropdown.hidden=false;d.group.listeners.get('focusout')({relatedTarget:null});
+  assert.equal(d.group.dropdown.hidden,false);
   d.click('/blog/?category=story#blog-posts');
   assert.deepEqual(d.navigated,[root+'/blog/?category=story#blog-posts']);
   const same=simulate({initial:root+'/blog/?category=story#blog-posts'});
