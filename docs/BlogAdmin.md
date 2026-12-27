@@ -28,3 +28,8 @@
 - Vercel Blob JavaScript SDK: https://vercel.com/docs/vercel-blob/using-blob-sdk
 - Vercel private storage: https://vercel.com/docs/vercel-blob/private-storage
 - iron-session: https://github.com/vvo/iron-session
+
+## 독자 조회수
+- 각 발행 글과 블로그 목록의 조회수는 이 기능 적용 시점부터 집계합니다. 이전 GA4 수치를 가져오지 않으며 방문자 수나 예약 수를 의미하지 않습니다.
+- 글이 실제 브라우저에서 보일 때 조회수를 한 번 기록합니다. 같은 탭 세션 안에서 같은 글을 반복해 열거나 새로고침하면 집계하지 않습니다. 목록 확인과 관리자 초안 미리보기는 집계하지 않습니다.
+- 비공개 저장소에는 글 식별자별 합계만 저장합니다. 방문자 이름, IP, 전화번호, 쿠키 식별자 등을 별도로 저장하지 않습니다. 자동화된 요청과 새 탭에서는 중복이 일부 발생할 수 있는 참고용 조회수입니다.

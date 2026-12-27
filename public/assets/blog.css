@@ -227,3 +227,10 @@
   .article-body h2 { font-size:23px; }
   .article-takeaway,.article-contact { padding:20px; }
 }
+
+/* Small metadata shared by article cards, title lists and the article header. */
+.post-card-stats { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:auto; color:#65715e; font-size:12px; }
+.post-card-stats .post-card-date { margin-top:0; }
+.post-view-count { color:#65715e; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.published-title-date .post-view-count { display:block; font-size:11px; line-height:1.5; }
+.article-meta .post-view-count { font-size:13px; }
