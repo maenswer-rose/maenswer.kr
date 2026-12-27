@@ -79,6 +79,25 @@
     .experience p { text-align:center; margin:0 0 15px; font-size:16px; }
     .experience-list { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-family:var(--font-sans); font-size:22px; font-weight:600; letter-spacing:-.02em; line-height:1.6; }
     .experience-list span + span { border-left:1px solid #cbc4b6; }
+    .company-brand { padding-top:56px; scroll-margin-top:112px; }
+    .company-brand-copy,.company-brand-description { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    .company-brand-art { margin:0; overflow:hidden; border-radius:18px; }
+    .company-brand-art img { width:100%; height:auto; }
+    .company-brand-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 32px; margin-top:18px; }
+    .company-brand-links a { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:44px; padding:4px 8px; color:var(--green); font-size:15px; font-weight:600; }
+    .company-brand-links a:hover { text-decoration:underline; text-underline-offset:5px; }
+    .company-brand-links span { font-size:18px; }
+    @media(max-width:620px) {
+      .company-brand { padding-top:40px; }
+      .company-brand-copy { position:static; width:auto; height:auto; margin:0 0 24px; overflow:visible; clip-path:none; white-space:normal; }
+      .company-brand-copy .eyebrow { margin-bottom:10px; }
+      .company-brand-copy h2 { font-family:var(--font-sans); font-size:clamp(27px,7.3vw,36px); font-weight:700; letter-spacing:-.045em; line-height:1.4; }
+      .company-brand-keywords { margin:16px 0 0; color:var(--muted); font-size:15px; line-height:1.95; }
+      .company-brand-art { border-radius:14px; }
+      .company-brand-art img { aspect-ratio:16/10; height:auto; object-fit:cover; object-position:right center; }
+      .company-brand-links { display:grid; grid-template-columns:1fr; gap:4px; margin-top:14px; }
+      .company-brand-links a { justify-content:space-between; padding:10px 4px; border-bottom:1px solid var(--line); font-size:16px; }
+    }
     section.section { padding-block:64px; }
     .section-heading { margin-bottom:28px; }
     .section-heading .eyebrow { margin-bottom:9px; }
