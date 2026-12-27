@@ -45,7 +45,17 @@ export function validateSpacePhotos({root=projectRoot,data,plan,home}={}) {
     used.add(id);return checked.get(id);
   };
   for(const post of data.posts) {
-    if(thumbnailPlan&&post.status==='published') {
+    // The book’s attitude series uses the owner-approved character, not facility photos.
+    // Do not relax the real-space checks for any other series.
+    const characterSeries=post.category==='mindset'&&post.series==='rose-book'&&post.requiresRealSpacePhotos===false;
+    if(characterSeries&&post.status==='published'){
+      for(const image of [post.thumbnail,...(post.images??[])]){
+        if(!image||image.origin!=='approved-character-illustration'||!image.src.startsWith(`/assets/blog/${post.slug}/`)||image.src.includes('..')||!image.src.endsWith('.webp')||!image.alt?.trim()||!image.caption?.trim()||!image.disclosure?.includes('인공지능'))fail(`${post.slug} needs an explained approved character illustration.`);
+        const file=path.join(root,'public',image.src.slice(1));
+        if(!fs.existsSync(file)||image.sha256!==crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'))fail(`${post.slug} has a missing or stale character illustration.`);
+      }
+    }
+    if(thumbnailPlan&&post.status==='published'&&!characterSeries) {
       const image=post.thumbnail,design=thumbnailPlan.entries.find(item=>item.slug===post.slug),receipt=thumbnailReceipts.find(item=>item.postSlug===post.slug);
       if(!image||!design||!receipt)fail(`${post.slug} needs a rendered photo-led thumbnail.`);
       const ids=[design.photo,...(design.secondaryPhoto?[design.secondaryPhoto]:[])];

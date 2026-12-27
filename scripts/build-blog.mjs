@@ -52,8 +52,11 @@ for(const post of posts){
   }
   if(seen.size!==expected.size||post.images.filter(i=>i.placement==='hero').length!==1)throw Error(post.slug+': each section and the introduction need an image.');
   if(published(post)){
-    if(post.images.filter(i=>i.kind==='photo').length<5||post.images.filter(i=>i.kind==='card').length<5)throw Error(post.slug+': five actual photographs and five infographics are required.');
-    if(new Set(post.images.filter(i=>i.kind==='photo').map(i=>i.sourcePhotoId)).size<5)throw Error(post.slug+': use five different actual photographs.');
+    const characterSeries=post.category==='mindset'&&post.series==='rose-book'&&post.requiresRealSpacePhotos===false;
+    if(!characterSeries){
+      if(post.images.filter(i=>i.kind==='photo').length<5||post.images.filter(i=>i.kind==='card').length<5)throw Error(post.slug+': five actual photographs and five infographics are required.');
+      if(new Set(post.images.filter(i=>i.kind==='photo').map(i=>i.sourcePhotoId)).size<5)throw Error(post.slug+': use five different actual photographs.');
+    }
     if(post.tags?.length!==5||new Set(post.tags).size!==5||post.tags.some(t=>typeof t!=='string'||!/^[가-힣a-zA-Z0-9]+$/.test(t)))throw Error(post.slug+': five distinct relevant tags are required.');
     if(!post.datePublished||!post.dateModified||Number.isNaN(Date.parse(post.datePublished))||Number.isNaN(Date.parse(post.dateModified))||!Array.isArray(post.sources)||post.sources.length<2)throw Error(post.slug+': publication dates or evidence missing.');
     if(post.sections.some(s=>s.refs?.some(n=>!Number.isInteger(n)||n<1||n>post.sources.length)))throw Error(post.slug+': source reference is missing.');

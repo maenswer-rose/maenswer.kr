@@ -25,7 +25,7 @@ test('home, published articles and news use the company domain consistently',()=
     if(!process.env.CMS_GA4_ID)assert.ok(!html.includes('googletagmanager.com/gtag/js'),'No invented GA4 measurement ID');
     assert.ok(!/(?:src|href)="http:\/\//.test(html),name+' secure resources');
   }
-  assert.equal(htmlPages.length,35);
+  assert.equal(htmlPages.length,baseData.posts.filter(p=>p.status==='published').length+5);
   assert.match(pages.get('sitemap.xml'),/<loc>https:\/\/maenswer\.kr\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   assert.ok(pages.get('sitemap.xml').includes('<loc>https://maenswer.kr/contact/</loc>'));
   const twice=enhanceSeo(enhanceSeo(homeTemplate,{pathname:'/'}),{pathname:'/'});

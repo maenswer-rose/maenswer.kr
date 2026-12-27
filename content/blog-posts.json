@@ -9227,6 +9227,182 @@
         "caption": "맨써드림스페이스 2층 브로우허브존 셀프테리아의 실제 모습으로 구성한 주제 안내입니다.",
         "disclosure": "공식 실제 사진에 제목과 별도 안내 일러스트를 배치한 편집 썸네일"
       }
+    },
+    {
+      "slug": "rose-attitude-01-book-chapter",
+      "title": "소자본 창업의 용기, 오늘 맡은 일을 끝내는 힘",
+      "category": "mindset",
+      "topic": "attitude",
+      "series": "rose-book",
+      "status": "published",
+      "datePublished": "2026-12-27T10:22:03+09:00",
+      "dateModified": "2026-12-27T10:22:03+09:00",
+      "authorName": "이해원",
+      "primaryKeyword": "소자본 창업",
+      "tags": [
+        "사업가의태도",
+        "소자본창업",
+        "부부창업",
+        "창업실행",
+        "용기"
+      ],
+      "inquiry": "창업·브랜딩 코칭",
+      "description": "용기 · 01 확신. 300만 원으로 꽃집을 시작했던 경험을 바탕으로 불안, 역할 분담, 배움, 자금과 오늘의 작은 실행을 돌아본다.",
+      "lede": "용기 · 01 확신 | 남편과 제주에 왔을 때 우리에게는 낡은 자동차 한 대와 다시 시작해 보겠다는 마음이 있었다. 앞으로 무슨 일을 해야 할지는 분명하지 않았다. 꽃집을 시작할 무렵 통장에 남은 돈은 300만 원이었다. 이 시간을 돌아보면 ‘용기’라는 말을 자꾸 생각하게 된다. 결심하던 순간의 마음도 용기였지만, 그 마음을 실제 생활로 이어가는 데에는 더 많은 일이 필요했다.",
+      "sections": [
+        {
+          "id": "anxiety",
+          "title": "1. 불안한 마음도 살핀다",
+          "paragraphs": [
+            "돈이 줄어들 때마다 마음이 조급했다. 자신감을 가지려고 해도 통장의 숫자를 보면 불안해졌다. 그 마음까지 없었던 것처럼 이야기하고 싶지는 않다.",
+            "사업을 시작하는 사람에게 불안은 살펴봐야 할 현실을 알려주기도 한다. 지금 가진 돈으로 얼마 동안 생활할 수 있는지, 다음 수입은 어디에서 생길 수 있는지 구체적으로 들여다보게 한다."
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "2. 각자의 몫을 찾는다",
+          "paragraphs": [
+            "꽃집을 준비할 때 남편은 가게를 꾸몄고, 나는 꽃을 배우러 다녔다. 가게를 운영하면서는 내가 꽃바구니와 꽃다발을 만들고 남편이 3단 화환을 제작했다.",
+            "함께 사업을 한다면 오늘 누가 무엇을 맡는지가 분명해야 한다. 서로를 믿는 마음은 맡은 일을 끝내는 행동 속에서 더 단단해진다고 생각한다."
+          ]
+        },
+        {
+          "id": "learning",
+          "title": "3. 서툰 일은 배운다",
+          "paragraphs": [
+            "처음부터 꽃을 능숙하게 다룬 것은 아니었다. 바쁜 꽃방에서 만드는 모습을 지켜보고, 손으로 따라 해보면서 익혔다. 가게 문을 연 뒤에도 배울 일은 계속 나타났다.",
+            "창업을 하면 자신이 모르는 부분이 구체적으로 드러난다. 상품을 만드는 일, 가격을 정하는 일, 손님을 응대하는 일 가운데 어디가 부족한지 알아야 다음에 배울 것도 정할 수 있다."
+          ]
+        },
+        {
+          "id": "cash",
+          "title": "4. 남은 돈을 확인한다",
+          "paragraphs": [
+            "300만 원으로 시작했다는 이야기를 적은 돈이면 누구나 같은 결과를 낼 수 있다는 뜻으로 전하고 싶지는 않다. 당시에도 임대료와 가게 준비 비용이 나간 뒤에는 수입을 만들어야 한다는 부담이 컸다.",
+            "지금 창업을 준비한다면 가게를 여는 비용과 문을 연 뒤 버틸 돈을 함께 계산해 보아야 한다. 열심히 일하려는 마음과 별개로, 돈이 들어오고 나가는 시기를 확인하는 일도 사업가의 몫이다."
+          ]
+        },
+        {
+          "id": "today",
+          "title": "5. 오늘 할 일을 남긴다",
+          "paragraphs": [
+            "크게 성공하고 싶다는 말은 우리가 제주로 향할 때도 했다. 그 말을 생활로 바꾼 것은 꽃을 배우고, 가게를 꾸미고, 손님의 주문을 완성하는 일이었다.",
+            "오늘 사업을 준비하고 있다면 세 줄만 적어보면 좋겠다."
+          ],
+          "bullets": [
+            "지금 내가 할 수 있는 일은 무엇인가.",
+            "배우거나 도움받아야 할 일은 무엇인가.",
+            "오늘 안에 끝낼 한 가지는 무엇인가."
+          ],
+          "template": "함께하는 사람이 있다면 서로 맡을 일도 나누어 보자. 혼자 일한다면 외부의 도움을 받을 일과 직접 할 일을 구분해 보자. 내가 생각하는 사업가의 용기에는 오늘의 일을 끝내는 성실함이 들어 있다. 작은 가게에서 우리 부부가 배운 것도 결국 그런 하루의 무게였다."
+        }
+      ],
+      "faq": [],
+      "takeaway": "지금 내가 끝낼 수 있는 가장 작은 일은 무엇인가?",
+      "sources": [
+        {
+          "title": "이해원 『300만 원으로 꽃집 창업, 10년 만에 빌딩을 짓다』 · 1장 용기 「운명의 루비콘 강을 건너다」",
+          "url": "https://www.yes24.com/product/goods/18393521",
+          "note": "저자 제공 원고의 사건을 토대로 한 연재. 현재 창업자를 위한 질문은 경험에서 도출한 해석이다."
+        },
+        {
+          "title": "대표 스토리 1편 · 남편과 함께 건넌 제주 바다",
+          "url": "https://maenswer.kr/blog/rose-story-01-jeju-together/",
+          "note": "같은 원고에 기반한 대표 스토리."
+        }
+      ],
+      "relatedSlugs": [
+        "rose-story-01-jeju-together"
+      ],
+      "images": [
+        {
+          "placement": "hero",
+          "kind": "cover",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/steps.webp",
+          "alt": "제주 돌계단을 한 걸음씩 올라가는 안경을 쓴 로즈대표 캐릭터",
+          "caption": "큰 결심은 오늘 할 수 있는 한 걸음에서 시작한다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 364,
+          "origin": "approved-character-illustration",
+          "sha256": "7928aceaa2abb91d84a899e3b831dfd243047fabd922ee01bcbd9551adf1ffc6"
+        },
+        {
+          "placement": "anxiety",
+          "kind": "photo",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/budget.webp",
+          "alt": "동전과 달력 옆에서 수첩을 살펴보는 로즈대표 캐릭터",
+          "caption": "불안할 때는 현재 가진 자금과 앞으로 필요한 일정을 구체적으로 살펴본다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 361,
+          "origin": "approved-character-illustration",
+          "sha256": "5c5bc9fad8b6689dd1014de1f3f643d6f7c13415895716135fe0cccca1819d86"
+        },
+        {
+          "placement": "roles",
+          "kind": "photo",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/plan.webp",
+          "alt": "갈림길 모양을 종이에 그려 선택을 정리하는 로즈대표 캐릭터",
+          "caption": "함께 사업을 할 때는 서로의 역할과 다음 선택을 분명하게 정한다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 361,
+          "origin": "approved-character-illustration",
+          "sha256": "99e17f4ffd61aba2d4c8ec833b4d5a5be719a606c1cd58f7430b61899d7cea9b"
+        },
+        {
+          "placement": "learning",
+          "kind": "photo",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/learn.webp",
+          "alt": "작은 화분에 새싹을 심는 로즈대표 캐릭터",
+          "caption": "서툰 일은 배워 가면서 조금씩 익힌다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 361,
+          "origin": "approved-character-illustration",
+          "sha256": "4e4f22d1b15b589d783e2b14311a6ccf580b9c9a1ffc31e0793f4e0c616cfc4b"
+        },
+        {
+          "placement": "cash",
+          "kind": "photo",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/read.webp",
+          "alt": "책을 펼쳐 놓고 동전과 모래시계를 살피는 로즈대표 캐릭터",
+          "caption": "열정과 별개로 돈이 들어오고 나가는 시기를 확인한다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 364,
+          "origin": "approved-character-illustration",
+          "sha256": "5d6a9daaf6e17f50464f664654dc5aad3ddfcb99025ae9bda53c6b1c98d3691f"
+        },
+        {
+          "placement": "today",
+          "kind": "photo",
+          "src": "/assets/blog/rose-attitude-01-book-chapter/choice.webp",
+          "alt": "꽃과 수첩을 들고 제주 바닷가 돌담길 앞에 서 있는 로즈대표 캐릭터",
+          "caption": "바라는 미래를 오늘 끝낼 수 있는 작은 행동으로 옮겨 본다.",
+          "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+          "width": 724,
+          "height": 361,
+          "origin": "approved-character-illustration",
+          "sha256": "d767a6d536b32c66808f6c42ea97a48a919abbb12f71d0208da0dd37664b4bc6"
+        }
+      ],
+      "thumbnail": {
+        "placement": "hero",
+        "kind": "cover",
+        "src": "/assets/blog/rose-attitude-01-book-chapter/choice.webp",
+        "alt": "제주 돌담길 앞에 수첩과 꽃을 든 로즈대표 캐릭터",
+        "caption": "창업의 용기와 확신",
+        "disclosure": "인공지능으로 제작한 연출 이미지 · 승인 로즈대표 캐릭터 삽화",
+        "width": 724,
+        "height": 361,
+        "origin": "approved-character-illustration",
+        "sha256": "d767a6d536b32c66808f6c42ea97a48a919abbb12f71d0208da0dd37664b4bc6"
+      },
+      "requiresRealSpacePhotos": false,
+      "imagePolicy": "승인 로즈대표 캐릭터와 기존 AI 재구성 삽화 사용. 실제 사진 아님.",
+      "openingFilm": "doldam-spring"
     }
   ],
   "siteUrl": "https://maenswer.kr"
