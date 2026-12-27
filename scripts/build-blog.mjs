@@ -22,7 +22,7 @@ const categoryUrl=(category,topic)=>'/blog/?'+new URLSearchParams({category,...(
 const categoryById=new Map(data.categories.map(c=>[c.id,c]));
 // Keep earlier image URLs valid while new shares use the crop-safe banner.
 const sharingImage=path.join(dist,new URL(defaultImage).pathname.slice(1));
-for(const filename of ['maenswer-company-og-v1.jpg','maenswer-company-og-v2.jpg','maenswer-company-og-v3.jpg','maenswer-consultation-og.jpg']){
+for(const filename of ['maenswer-company-og-v1.jpg','maenswer-company-og-v2.jpg','maenswer-company-og-v3.jpg','maenswer-company-og-v4.jpg','maenswer-consultation-og.jpg']){
   fs.copyFileSync(sharingImage,path.join(dist,'assets/brand',filename));
 }
 
