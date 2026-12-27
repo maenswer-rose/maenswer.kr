@@ -3,7 +3,7 @@ const workbookType='application/vnd.openxmlformats-officedocument.spreadsheetml.
 const maxBytes=4_000_000;
 const downloadBlob=(blob,name)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
-export async function saveInquiryWorkbook({csrf,picker,source,request=fetch,download=downloadBlob}){
+export async function saveInquiryWorkbook({csrf,picker,source,appendOnly=false,active=()=>true,request=fetch,download=downloadBlob}){
   let handle,original=source;
   if(picker&&!source){
     try{handle=await picker({id:'maenswer-consultation-workbook',suggestedName:workbookName,types:[{description:'상담 관리 엑셀',accept:{[workbookType]:['.xlsx']}}],excludeAcceptAllOption:true});}
@@ -12,17 +12,29 @@ export async function saveInquiryWorkbook({csrf,picker,source,request=fetch,down
     original=await handle.getFile();
   }
   if(original?.size>maxBytes)throw Error('4MB 이하의 상담 엑셀을 선택해 주세요.');
+  if(appendOnly&&(!handle||!original?.size))throw Error('기존 상담 엑셀 파일만 선택할 수 있습니다.');
   const existing=original?.size>0;
   const response=await request('/api/inquiries?action=export-xlsx',{method:existing?'POST':'GET',credentials:'same-origin',cache:'no-store',...(existing?{headers:{'Content-Type':'application/octet-stream','X-CMS-CSRF':csrf},body:original}:{})});
   if(!response.ok){let message;try{message=(await response.json()).error;}catch{}throw Error(message||'엑셀을 준비하지 못했습니다. 기존 파일은 유지됩니다.');}
   if(response.headers.get('content-type')?.split(';')[0]!==workbookType)throw Error('엑셀 응답을 확인하지 못했습니다. 기존 파일은 유지됩니다.');
   const blob=await response.blob();
+  if(appendOnly){
+    const n=response.headers.get('X-Inquiry-Added');
+    if(!/^\d+$/.test(n||'')||!blob.size)throw Error('엑셀 추가 건수를 확인할 수 없습니다.');
+    if(Number(n)===0)return {saved:false,added:0,name:workbookName,file:original};
+  }
   if(handle){
     const current=await handle.getFile();
     if(current.size!==original.size||current.lastModified!==original.lastModified)throw Error('저장 중에 엑셀 파일이 바뀌었습니다. 최신 파일을 다시 선택해 주세요.');
+    if(!active())return {cancelled:true};
     let stream;
-    try{stream=await handle.createWritable({keepExistingData:false});await stream.write(blob);await stream.close();}
+    try{stream=await handle.createWritable({keepExistingData:false});await stream.write(blob);
+      const check=await handle.getFile();
+      if(!active()||check.size!==original.size||check.lastModified!==original.lastModified){
+        await stream.abort();throw Error('저장을 중단했습니다. 파일 변경 여부를 확인해 주세요.');
+      }
+      await stream.close();}
     catch(error){if(stream)try{await stream.abort();}catch{}throw error;}
   }else download(blob,workbookName);
-  return {saved:Boolean(handle),added:Number(response.headers.get('X-Inquiry-Added')||0),name:workbookName};
+  return {saved:Boolean(handle),file:handle?await handle.getFile():null,added:Number(response.headers.get('X-Inquiry-Added')||0),name:workbookName};
 }
