@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
@@ -22,8 +23,9 @@ const categoryUrl=(category,topic)=>'/blog/?'+new URLSearchParams({category,...(
 const categoryById=new Map(data.categories.map(c=>[c.id,c]));
 // Keep earlier image URLs valid while new shares use the crop-safe banner.
 const sharingImage=path.join(dist,new URL(defaultImage).pathname.slice(1));
-for(const filename of ['maenswer-company-og-v1.jpg','maenswer-company-og-v2.jpg','maenswer-company-og-v3.jpg','maenswer-company-og-v4.jpg','maenswer-consultation-og.jpg']){
-  fs.copyFileSync(sharingImage,path.join(dist,'assets/brand',filename));
+const legacySharingImage=await sharp(sharingImage).jpeg({quality:92,mozjpeg:true}).toBuffer();
+for(const filename of ['maenswer-company-og-v1.jpg','maenswer-company-og-v2.jpg','maenswer-company-og-v3.jpg','maenswer-company-og-v4.jpg','maenswer-company-og-v5.jpg','maenswer-consultation-og.jpg']){
+  fs.writeFileSync(path.join(dist,'assets/brand',filename),legacySharingImage);
 }
 
 const homePath=path.join(dist,'index.html');
