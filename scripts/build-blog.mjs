@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {renderBlog} from '../lib/blog-renderer.mjs';
 import {renderNewsPages} from '../lib/news-renderer.mjs';
-import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
+import {enhanceSeo,homeDescription,defaultImage} from '../lib/seo.mjs';
 import {siteOrigin} from '../lib/site-config.mjs';
 import {validateSpacePhotos} from './validate-space-photos.mjs';
 import {enhanceCustomerContacts,enhanceHomeContacts} from '../lib/contact-channels.mjs';
@@ -20,9 +20,11 @@ const absolute=url=>new URL(url,base+'/').href;
 const url=post=>`/blog/${post.slug}/`;
 const categoryUrl=(category,topic)=>'/blog/?'+new URLSearchParams({category,...(topic?{topic}:{})});
 const categoryById=new Map(data.categories.map(c=>[c.id,c]));
-// Older cached cards can still request this URL. Serve the same brand image.
-fs.copyFileSync(path.join(dist,'assets/brand/maenswer-company-og-v1.jpg'),
-  path.join(dist,'assets/brand/maenswer-consultation-og.jpg'));
+// Keep earlier image URLs valid while new shares use the crop-safe banner.
+const sharingImage=path.join(dist,new URL(defaultImage).pathname.slice(1));
+for(const filename of ['maenswer-company-og-v1.jpg','maenswer-consultation-og.jpg']){
+  fs.copyFileSync(sharingImage,path.join(dist,'assets/brand',filename));
+}
 
 const homePath=path.join(dist,'index.html');
 let home=fs.readFileSync(homePath,'utf8');
