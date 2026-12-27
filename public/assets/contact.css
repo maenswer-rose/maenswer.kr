@@ -1,6 +1,6 @@
 .contact-channel { display:inline-flex; align-items:center; gap:10px; min-height:54px; padding:12px 14px; border:1px solid #dddcd1; border-radius:10px; background:#fffdf9; color:#183d33; text-decoration:none; line-height:1.45; }
 .contact-channel:hover { filter:brightness(.97); border-color:#aebaa6; }
-.contact-channel:focus-visible { outline:3px solid #207c63; outline-offset:4px; }
+.contact-channel:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
 .contact-channel-icon { display:block; width:36px; height:36px; flex:0 0 36px; }
 .contact-channel-copy { display:block; min-width:0; }
 .contact-channel-copy strong { display:block; font-size:15px; font-weight:700; white-space:nowrap; }
