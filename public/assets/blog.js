@@ -69,7 +69,7 @@
         if (listOpen) next.searchParams.set('list', 'open');
         else next.searchParams.delete('list');
         next.searchParams.delete('page');
-        link.href = next.pathname + next.search;
+        link.href = next.pathname + next.search + next.hash;
       });
     }
     function syncUrl() {
@@ -161,6 +161,8 @@
     reset.addEventListener('click', () => { search.value = ''; updateSearch(true); search.focus(); });
     document.getElementById('post-search-form').addEventListener('submit', event => { event.preventDefault(); updateSearch(true); });
     updateSearch(false, false);
+    // After filtering, place the selected category heading below the sticky header.
+    if(location.hash==='#blog-posts') requestAnimationFrame(()=>document.getElementById('blog-posts')?.scrollIntoView({block:'start',behavior:'auto'}));
   }
   const tocLinks = [...document.querySelectorAll('.toc-link')];
   if (tocLinks.length) {

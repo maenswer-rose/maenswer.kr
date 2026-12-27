@@ -80,7 +80,7 @@ let navigation=fs.readFileSync(navigationPath,'utf8');
 const menusMatch=navigation.match(/^const menus=(.*);$/m);
 if(!menusMatch)throw Error('Shared navigation is missing.');
 const menus=JSON.parse(menusMatch[1]),blogMenu=menus.find(m=>m.label==='블로그');
-blogMenu.items=[['전체 글','/blog/','카테고리와 검색으로 찾아보기'],...data.categories.map(c=>[c.label,'/blog/?category='+c.id,c.description])];
+blogMenu.items=[['전체 글','/blog/#blog-posts','카테고리와 검색으로 찾아보기'],...data.categories.map(c=>[c.label,'/blog/?'+new URLSearchParams({category:c.id})+'#blog-posts',c.description,null,null,c.topics.map(t=>[t.label,'/blog/?'+new URLSearchParams({category:c.id,topic:t.id})+'#blog-posts',''])])];
 fs.writeFileSync(navigationPath,navigation.replace(menusMatch[0],'const menus='+JSON.stringify(menus)+';'));
 for(const [file,contents] of renderBlog(data,home)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
 for(const [file,contents] of renderNewsPages(home,data)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
