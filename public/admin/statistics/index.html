@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>글별 반응 통계 | 맨써컴퍼니</title><link rel="stylesheet" href="/assets/admin.css"><link rel="stylesheet" href="/assets/blog-stats.css"></head>
+<body>
+<header class="admin-header"><a class="brand" href="/admin/">맨써<span>글별 반응 통계</span></a><nav><a class="button secondary" href="/admin/">글 관리</a><a class="button secondary" href="/admin/inquiries/">상담 접수 관리</a><a class="button secondary" href="/blog/" target="_blank" rel="noopener">블로그 보기</a><button id="stats-logout" class="secondary" type="button" hidden>로그아웃</button></nav></header>
+<main>
+<p id="stats-notice" class="notice" role="status" aria-live="polite">관리자 연결을 확인하고 있습니다.</p>
+<button id="stats-retry" type="button" class="secondary" hidden>통계 다시 불러오기</button>
+<section id="stats-login" class="login-card" hidden><p class="eyebrow">맨써컴퍼니</p><h1>관리자 로그인</h1><p id="stats-login-help">글 관리와 같은 관리자 비밀번호를 사용합니다.</p><form id="stats-login-form"><label for="stats-password">관리자 비밀번호<input id="stats-password" type="password" autocomplete="current-password" maxlength="256" required></label><button id="stats-login-submit" type="submit">로그인</button></form><a href="/admin/">글 관리로 이동</a></section>
+<section id="stats-workspace" hidden aria-labelledby="stats-title">
+  <div class="stats-heading"><div><p class="eyebrow">콘텐츠 반응 살펴보기</p><h1 id="stats-title">글별 반응 통계</h1><p>어떤 글을 많이 읽고, 좋아요를 눌렀는지 확인하세요.</p></div><div class="actions"><button id="stats-reload" class="secondary" type="button">통계 새로고침</button><button id="stats-export" type="button">엑셀용 파일 받기</button></div></div>
+  <div class="stats-filters"><label for="stats-search">글 검색<input id="stats-search" type="search" placeholder="제목으로 검색"></label><label for="stats-category">카테고리<select id="stats-category"><option value="all">모든 카테고리</option></select></label><label for="stats-sort">정렬<select id="stats-sort"><option value="likes">좋아요 많은 순</option><option value="views">조회수 많은 순</option><option value="recent">최근 발행순</option><option value="title">제목순</option></select></label></div>
+  <div class="stats-summary" aria-label="선택한 글의 누적 반응"><div><span>발행 글</span><strong id="stats-total-posts">—</strong></div><div><span>조회수 합계</span><strong id="stats-total-views">—</strong></div><div><span>좋아요 합계</span><strong id="stats-total-likes">—</strong></div></div>
+  <p class="stats-updated" id="stats-updated"></p>
+  <div class="stats-table-wrap" tabindex="0" role="region" aria-label="글별 반응 표 · 좁은 화면에서는 좌우로 이동할 수 있습니다"><table class="stats-table"><caption class="sr-only">발행된 글의 카테고리, 발행일, 누적 조회수와 좋아요</caption><thead><tr><th scope="col">글 제목</th><th scope="col">카테고리</th><th scope="col">발행일</th><th scope="col" id="stats-views-heading">조회수</th><th scope="col" id="stats-likes-heading" aria-sort="descending">좋아요</th><th scope="col">관리</th></tr></thead><tbody id="stats-rows"></tbody></table></div>
+  <div class="stats-pagination"><p id="stats-range" role="status" aria-live="polite"></p><div class="actions"><button id="stats-prev" type="button" class="secondary">이전</button><span id="stats-page"></span><button id="stats-next" type="button" class="secondary">다음</button></div></div>
+  <div class="stats-notes"><p>선택한 카테고리와 검색 결과를 기준으로 합계를 보여줍니다. 내려받기에는 해당 조건의 모든 글이 포함됩니다.</p><p>조회수는 집계 기능 도입 이후의 누적 열람 수이며, 같은 탭에서 반복해서 여는 경우는 제외합니다. 좋아요는 브라우저별 반응으로 취소할 수 있어 줄어들 수 있습니다.</p><p>목록에서도 좋아요를 누를 수 있으므로 조회수와 좋아요는 서로 다른 지표입니다. 방문자 수나 기간별 증감 통계는 포함하지 않습니다.</p></div>
+</section>
+</main><script type="module" src="/assets/blog-stats.js"></script></body></html>

@@ -1,7 +1,8 @@
+import {blogStats} from '../lib/blog-stats.mjs';
 import {addPart} from '../lib/video.mjs';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
-import {CmsError,putMedia,consumeLimit} from '../lib/cms-store.mjs';
+import {CmsError,putMedia,consumeLimit,readJson} from '../lib/cms-store.mjs';
 import {sessionFor,owner,requireOwner,signIn,changePassword,checkToken} from '../lib/cms-auth.mjs';
 import {loadState,workingData,publicData,updatePost,importPosts,normalizePost,homeTemplate,baseData} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
@@ -19,6 +20,11 @@ export default async function handler(req,res){
     if(req.method==='GET'&&action==='posts'){
       await requireOwner(req,res);const current=await loadState(),data=workingData(current.value),live=new Set(publicData(current.value).posts.map(p=>p.slug));
       return json(res,{...data,version:current.version,publishedSlugs:[...live]});
+    }
+    if(req.method==='GET'&&action==='stats'){
+      await requireOwner(req,res);
+      const [current,views,likes]=await Promise.all([loadState(),readJson('cms/blog-view-counts.json'),readJson('cms/blog-likes.json')]);
+      return json(res,blogStats(publicData(current.value),views.value?.counts||{},likes.value?.posts||{}));
     }
     if(req.method==='GET'&&action==='news'){
       await requireOwner(req,res);const current=await loadNewsState();
