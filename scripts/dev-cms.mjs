@@ -14,6 +14,7 @@ const cms=(await import('../api/cms.mjs')).default;
 const publicPage=(await import('../api/public.mjs')).default;
 const media=(await import('../api/media.mjs')).default;
 const views=(await import('../api/views.mjs')).default;
+const likes=(await import('../api/likes.mjs')).default;
 const inquiries=(await import('../api/inquiries.mjs')).default;
 const onedrive=(await import('../api/onedrive.mjs')).default;
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
@@ -25,6 +26,7 @@ const server=http.createServer(async(req,res)=>{
     if(u.pathname==='/api/onedrive')return onedrive(req,res);
     if(u.pathname==='/api/media')return media(req,res);
     if(u.pathname==='/api/views')return views(req,res);
+    if(u.pathname==='/api/likes')return likes(req,res);
     let view,slug;
     if(u.pathname==='/')view='home';
     if(/^\/blog\/?$/.test(u.pathname))view='list';

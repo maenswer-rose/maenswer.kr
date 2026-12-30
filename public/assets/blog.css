@@ -234,3 +234,23 @@
 .post-view-count { color:#65715e; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .published-title-date .post-view-count { display:block; font-size:11px; line-height:1.5; }
 .article-meta .post-view-count { font-size:13px; }
+
+/* Keep views and the heart together across cards, lists and article headers. */
+.post-engagement { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:100%; vertical-align:middle; }
+.post-like-button { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:4px 7px; border:1px solid #d6dfd8; border-radius:999px; background:#fffdf9; color:#526459; font:inherit; font-size:12px; line-height:1.4; white-space:nowrap; cursor:pointer; font-variant-numeric:tabular-nums; }
+.post-like-button svg { width:15px; height:15px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.7; }
+.post-like-button:hover:not(:disabled) { border-color:#ad3d59; color:#ad3d59; background:#fff3f5; }
+.post-like-button[aria-pressed="true"] { color:#a83250; border-color:#e8b9c5; background:#fff0f3; }
+.post-like-button[aria-pressed="true"] svg { fill:currentColor; }
+.post-like-button:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.post-like-button:disabled { opacity:.6; cursor:default; }
+.published-title-date .post-engagement { display:flex; justify-content:flex-end; }
+.published-title-table th:last-child { width:175px; }
+.article-meta .post-like-button { font-size:13px; }
+.blog-like-status { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1000; width:max-content; max-width:calc(100% - 40px); margin:0; padding:12px 18px; border-radius:8px; background:#123c34; color:#fff; font-size:14px; line-height:1.6; box-shadow:0 4px 18px #0002; }
+.blog-like-status[hidden] { display:none; }
+@media(max-width:600px) {
+  .published-title-table th:last-child { width:144px; }
+  .published-title-date .post-engagement { gap:5px; }
+  .published-title-date .post-like-button { padding-inline:5px; font-size:11px; }
+}
