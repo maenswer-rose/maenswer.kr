@@ -156,7 +156,9 @@
     .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:32px; }
     .site-footer .brand { flex:0 0 auto; width:auto; max-width:100%; min-height:52px; gap:12px; }
     .footer-brand-logo { display:block; flex:none; width:56px; height:auto; object-fit:contain; }
-    .footer-brand-name { color:var(--green); font-size:24px; font-weight:800; line-height:1.2; letter-spacing:-.035em; white-space:nowrap; }
+    .footer-brand-copy { display:flex; flex-direction:column; align-items:flex-start; gap:3px; color:#6B4226; }
+    .footer-brand-tagline { display:block; font-size:12px; font-weight:500; line-height:1.4; letter-spacing:.01em; white-space:nowrap; }
+    .footer-brand-name { color:inherit; font-size:24px; font-weight:800; line-height:1.2; letter-spacing:-.035em; white-space:nowrap; }
     .footer-copy { color:var(--muted); font-size:14px; }
     .footer-copy p { margin:0; }
     .footer-copy a { text-decoration:underline; text-underline-offset:3px; }
