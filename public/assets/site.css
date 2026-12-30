@@ -154,6 +154,8 @@
     .inquiry .button { width:100%; }
     .site-footer { border-top:1px solid var(--line); padding-block:32px; background:#fffdf9; }
     .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:32px; }
+    .site-footer .brand { flex:0 0 auto; width:184px; max-width:100%; min-height:0; }
+    .footer-brand-logo { display:block; width:100%; height:auto; object-fit:contain; }
     .footer-copy { color:var(--muted); font-size:14px; }
     .footer-copy p { margin:0; }
     .footer-copy a { text-decoration:underline; text-underline-offset:3px; }
