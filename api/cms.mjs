@@ -1,4 +1,5 @@
 import {blogStats} from '../lib/blog-stats.mjs';
+import {allInquiries} from '../lib/inquiry-model.mjs';
 import {addPart} from '../lib/video.mjs';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
@@ -23,8 +24,8 @@ export default async function handler(req,res){
     }
     if(req.method==='GET'&&action==='stats'){
       await requireOwner(req,res);
-      const [current,views,likes]=await Promise.all([loadState(),readJson('cms/blog-view-counts.json'),readJson('cms/blog-likes.json')]);
-      return json(res,blogStats(publicData(current.value),views.value?.counts||{},likes.value?.posts||{}));
+      const [current,views,likes,inquiries]=await Promise.all([loadState(),readJson('cms/blog-view-counts.json'),readJson('cms/blog-likes.json'),allInquiries()]);
+      return json(res,blogStats(publicData(current.value),views.value?.counts||{},likes.value?.posts||{},inquiries));
     }
     if(req.method==='GET'&&action==='news'){
       await requireOwner(req,res);const current=await loadNewsState();

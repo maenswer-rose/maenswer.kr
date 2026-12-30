@@ -6,7 +6,7 @@ const pageSize=20;
 function notice(message,type=''){const node=$('stats-notice');node.textContent=message;node.className='notice '+type;}
 function showLogin(setup=false){
   sessionGeneration++;data=null;csrf='';$('stats-retry').hidden=true;$('stats-workspace').hidden=true;$('stats-login').hidden=false;$('stats-logout').hidden=true;$('stats-rows').replaceChildren();
-  for(const id of ['stats-total-posts','stats-total-views','stats-total-likes'])$(id).textContent='—';
+  for(const id of ['stats-total-posts','stats-total-views','stats-total-likes','stats-total-inquiries'])$(id).textContent='—';
   $('stats-login-submit').disabled=setup;$('stats-login-help').textContent=setup?'먼저 글 관리에서 관리자 초기 설정을 완료해 주세요.':'글 관리와 같은 관리자 비밀번호를 사용합니다.';
 }
 async function api(action,body){
@@ -19,11 +19,11 @@ function selected(){return selectStats(data?.posts||[],{search:$('stats-search')
 function render(){
   if(!data)return;
   const rows=selected(),totals=statsTotals(rows),pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pages);
-  for(const field of ['posts','views','likes'])$('stats-total-'+field).textContent=number.format(totals[field])+(field==='posts'?'편':'');
-  $('stats-rows').innerHTML=rows.slice((page-1)*pageSize,page*pageSize).map(post=>`<tr><th scope="row"><a href="/blog/${encodeURIComponent(post.slug)}/" target="_blank" rel="noopener">${esc(post.title)}<span class="sr-only"> · 새 창</span></a></th><td>${esc(post.categoryLabel)}</td><td><time datetime="${esc(post.datePublished)}">${post.datePublished?esc(day.format(new Date(post.datePublished))):'—'}</time></td><td class="stats-number">${number.format(post.views)}</td><td class="stats-number stats-heart">${number.format(post.likes)}</td><td><a href="/admin/?post=${encodeURIComponent(post.slug)}">글 수정</a></td></tr>`).join('')||'<tr><td colspan="6" class="stats-empty">조건에 맞는 발행 글이 없습니다.</td></tr>';
+  for(const field of ['posts','views','likes','inquiries'])$('stats-total-'+field).textContent=number.format(totals[field])+(field==='posts'?'편':'');
+  $('stats-rows').innerHTML=rows.slice((page-1)*pageSize,page*pageSize).map(post=>`<tr><th scope="row"><a href="/blog/${encodeURIComponent(post.slug)}/" target="_blank" rel="noopener">${esc(post.title)}<span class="sr-only"> · 새 창</span></a></th><td>${esc(post.categoryLabel)}</td><td><time datetime="${esc(post.datePublished)}">${post.datePublished?esc(day.format(new Date(post.datePublished))):'—'}</time></td><td class="stats-number">${number.format(post.views)}</td><td class="stats-number stats-heart">${number.format(post.likes)}</td><td class="stats-number">${number.format(post.inquiries||0)}</td><td><a href="/admin/?post=${encodeURIComponent(post.slug)}">글 수정</a></td></tr>`).join('')||'<tr><td colspan="7" class="stats-empty">조건에 맞는 발행 글이 없습니다.</td></tr>';
   $('stats-range').textContent=rows.length?`${(page-1)*pageSize+1}–${Math.min(page*pageSize,rows.length)} / ${number.format(rows.length)}편`:'0편';
   $('stats-page').textContent=`${page} / ${pages}`;$('stats-prev').disabled=page<=1;$('stats-next').disabled=page>=pages;$('stats-export').disabled=!rows.length||busy;
-  for(const field of ['views','likes'])$('stats-'+field+'-heading').setAttribute('aria-sort',$('stats-sort').value===field?'descending':'none');
+  for(const field of ['views','likes','inquiries'])$('stats-'+field+'-heading').setAttribute('aria-sort',$('stats-sort').value===field?'descending':'none');
   $('stats-updated').textContent='마지막 확인: '+stamp.format(new Date(data.updatedAt))+' · 한국 시간';
 }
 async function load(){
@@ -33,7 +33,7 @@ async function load(){
     const chosen=$('stats-category').value;
     $('stats-category').innerHTML='<option value="all">모든 카테고리</option>'+data.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
     $('stats-category').value=data.categories.some(c=>c.id===chosen)?chosen:'all';
-    $('stats-login').hidden=true;$('stats-workspace').hidden=false;$('stats-logout').hidden=false;render();notice('발행된 글의 누적 조회수와 좋아요입니다.','success');
+    $('stats-login').hidden=true;$('stats-workspace').hidden=false;$('stats-logout').hidden=false;render();notice('발행된 글의 조회수·좋아요와 보관 중인 상담 신청 건수입니다.','success');
   }catch(error){$('stats-retry').hidden=!$('stats-login').hidden;notice(error.message,'error');}
   finally{busy=false;$('stats-reload').disabled=false;if(data)render();}
 }
