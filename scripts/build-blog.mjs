@@ -1,3 +1,4 @@
+import {blogSnapshotMode} from '../lib/blog-mode.mjs';
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,11 +69,16 @@ const count=(category,topic)=>live.filter(p=>p.category===category&&(!topic||p.t
 const filters='<div class="blog-filters" aria-label="블로그 분야 선택"><button class="filter" type="button" data-filter="all" aria-pressed="true">전체</button>'+data.categories.map(c=>`<button class="filter" type="button" data-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)}</button>`).join('')+'</div>';
 home=home.replace(/<div class="blog-filters"[^>]*>[\s\S]*?<\/div>/,filters)
   .replace(/(?:첫 \d+편의 작성 초안입니다\.|발행 글 \d+편과 작성 초안 \d+편입니다\.)/,`발행 글 ${live.length}편과 작성 초안 ${drafts.length}편입니다.`)
-  .replace(/(<span class="blog-count" id="blog-count" aria-live="polite">)전체 \d+편(<\/span>)/,`$1전체 ${posts.length}편$2`);
+  .replace(/(<span class="blog-count" id="blog-count" aria-live="polite">)전체 \d+편(<\/span>)/,`$1전체 ${live.length}편$2`);
 if(!home.includes('/assets/editor-link.js'))home=home.replace('</body>','<script src="/assets/editor-link.js"></script></body>');
 home=enhanceSeo(home,{pathname:'/',description:homeDescription});
 home=enhanceCustomerContacts(enhanceHomeContacts(home));
 home=home.replace('맨써컴퍼니 홈페이지 미리보기','맨써컴퍼니 홈페이지').replace(/발행 글 \d+편과 작성 초안 \d+편입니다\./,`발행 글 ${live.length}편입니다.`);
+home=home.replace(/ data-blog-snapshot="true"/g,'');
+if(blogSnapshotMode){
+  home=home.replace(/<body(?![^>]*data-blog-snapshot)/,'<body data-blog-snapshot="true"');
+  home=home.replace(/발행 글 \d+편입니다\./,`발행 글 ${live.length}편입니다.`);
+}
 fs.writeFileSync(homePath,home);
 fs.mkdirSync(path.join(dist,'contact'),{recursive:true});
 fs.writeFileSync(path.join(dist,'contact/index.html'),renderContactPage(home));
@@ -83,13 +89,15 @@ if(!menusMatch)throw Error('Shared navigation is missing.');
 const menus=JSON.parse(menusMatch[1]),blogMenu=menus.find(m=>m.label==='블로그');
 blogMenu.items=[['전체 글','/blog/#blog-posts','카테고리와 검색으로 찾아보기'],...data.categories.map(c=>[c.label,'/blog/?'+new URLSearchParams({category:c.id})+'#blog-posts',c.description,null,null,c.topics.map(t=>[t.label,'/blog/?'+new URLSearchParams({category:c.id,topic:t.id})+'#blog-posts',''])])];
 fs.writeFileSync(navigationPath,navigation.replace(menusMatch[0],'const menus='+JSON.stringify(menus)+';'));
-for(const [file,contents] of renderBlog(data,home)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
+// Remove obsolete generated pages so withdrawn/draft articles cannot survive a build.
+fs.rmSync(path.join(dist,'blog'),{recursive:true,force:true});
+for(const [file,contents] of renderBlog(data,home,{snapshot:blogSnapshotMode})){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
 for(const [file,contents] of renderNewsPages(home,data)){const target=path.join(dist,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,contents);}
-// Vercel serves existing files before rewrites. Runtime content must come from
-// the private store, rather than the baseline files generated for Git review.
+// Vercel serves existing files before rewrites. Keep published blog files in
+// snapshot recovery mode; live mode continues to use the private CMS store.
 if(process.env.VERCEL==='1'||process.env.CMS_DEPLOY_RUNTIME==='1'){
-  fs.rmSync(path.join(dist,'blog'),{recursive:true,force:true});
+  if(!blogSnapshotMode)fs.rmSync(path.join(dist,'blog'),{recursive:true,force:true});
   fs.rmSync(path.join(dist,'news'),{recursive:true,force:true});
-  for(const file of ['assets/blog-data.js','sitemap.xml','feed.xml'])fs.rmSync(path.join(dist,file),{force:true});
+  for(const file of blogSnapshotMode?[]:['assets/blog-data.js','sitemap.xml','feed.xml'])fs.rmSync(path.join(dist,file),{force:true});
 }
 console.log(JSON.stringify({posts:posts.length,published:live.length,drafts:drafts.length,output:'public/blog'}));

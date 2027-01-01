@@ -1,3 +1,4 @@
+import {blogSnapshotMode} from '../lib/blog-mode.mjs';
 import {CmsError,readJson,writeJson} from '../lib/cms-store.mjs';
 import {loadState,publicData,slugPattern} from '../lib/cms-model.mjs';
 import {bodyJson,json,fail} from '../lib/cms-http.mjs';
@@ -25,6 +26,7 @@ async function increment(slug){
   }
 }
 export default async function handler(req,res){
+  if(blogSnapshotMode)return json(res,{paused:true,error:'블로그 반응 집계를 잠시 쉬고 있습니다.'},503);
   try{
     if(req.method!=='GET'&&req.method!=='POST')return json(res,{error:'지원하지 않는 요청입니다.'},405);
     if(req.method==='POST'&&(!allowedOrigin(req)||!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json')))

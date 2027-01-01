@@ -11,6 +11,7 @@
     link.dataset.adminLink='true';link.dataset.adminEntry='true';footer.append(link);
   }
   for(const link of document.querySelectorAll('[data-admin-entry]'))link.href=editorUrl;
+  if(document.body.dataset.blogSnapshot==='true')return;
   fetch('/api/cms?action=status',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(status=>{
     if(!status?.authenticated)return;
     for(const entry of document.querySelectorAll('[data-admin-entry]')){

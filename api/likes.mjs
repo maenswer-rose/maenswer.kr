@@ -1,3 +1,4 @@
+import {blogSnapshotMode} from '../lib/blog-mode.mjs';
 import {createHash} from 'node:crypto';
 import {CmsError,readJson,writeJson,consumeLimit} from '../lib/cms-store.mjs';
 import {loadState,publicData,slugPattern} from '../lib/cms-model.mjs';
@@ -31,6 +32,7 @@ async function setLike(slug,visitor,liked){
   }
 }
 export default async function handler(req,res){
+  if(blogSnapshotMode)return json(res,{paused:true,error:'블로그 반응 집계를 잠시 쉬고 있습니다.'},503);
   try{
     if(!['GET','POST'].includes(req.method))return json(res,{error:'지원하지 않는 요청입니다.'},405);
     if(req.method==='POST'&&(!allowedOrigin(req)||!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json')))

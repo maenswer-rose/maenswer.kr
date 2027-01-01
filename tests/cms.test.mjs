@@ -14,7 +14,11 @@ test('publication dates use the Korean calendar day at the scheduled early-morni
   assert.equal(blogDate('2027-03-29'),'2027.03.29');
 });
 
-test('owner edits persist, public changes appear, and the daily series publishes without approval',async()=>{
+test('owner edits persist, public changes appear, and the daily series publishes without approval',async(t)=>{
+  // Pin a working day: this lifecycle test must also pass on holidays/weekends.
+  t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-04T01:00:00Z')});
+  const nativeFetch=globalThis.fetch;
+  t.mock.method(globalThis,'fetch',(url,...args)=>String(url).startsWith('https://holidays.hyunbin.page/')?Promise.resolve(new Response(JSON.stringify({'2027-01-01':'New Year','2027-12-25':'Christmas'}))):nativeFetch(url,...args));
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'maenswer-cms-test-'));
   const setup=randomBytes(32).toString('hex'),automation=randomBytes(32).toString('hex');
   process.env.CMS_LOCAL_DIR=temp;process.env.CMS_SESSION_SECRET=randomBytes(48).toString('hex');

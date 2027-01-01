@@ -7,8 +7,10 @@
   },
   "scripts": {
     "build": "node scripts/build-blog.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "dev": "node scripts/dev-cms.mjs"
+    "test": "npm run test:live && npm run test:snapshot",
+    "dev": "node scripts/dev-cms.mjs",
+    "test:live": "CMS_BLOG_MODE=live node --test tests/*.test.mjs",
+    "test:snapshot": "CMS_BLOG_MODE=snapshot node --test tests/blog-snapshot.test.mjs"
   },
   "dependencies": {
     "@azure/msal-node": "7.2.5",

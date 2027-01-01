@@ -1,3 +1,4 @@
+import {blogSnapshotMode,publishingPausedMessage} from '../lib/blog-mode.mjs';
 import {blogStats} from '../lib/blog-stats.mjs';
 import {allInquiries} from '../lib/inquiry-model.mjs';
 import {addPart} from '../lib/video.mjs';
@@ -13,6 +14,7 @@ import {loadNewsState,newsItems,newsBoards,saveNews,changeNewsDeletion} from '..
 export default async function handler(req,res){
   try{
     const q=query(req),action=q.get('action')||'status';
+    if(blogSnapshotMode&&req.method==='POST'&&['import','import-media','save','upload','video-part'].includes(action))return json(res,{error:publishingPausedMessage},503);
     if(req.method==='GET'&&action==='status'){
       const credentials=await owner(),session=await sessionFor(req,res);
       const authenticated=Boolean(credentials.value&&session.role==='owner'&&session.version===credentials.value.version);
