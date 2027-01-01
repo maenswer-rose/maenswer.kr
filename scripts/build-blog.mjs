@@ -1,4 +1,5 @@
 import {blogSnapshotMode} from '../lib/blog-mode.mjs';
+import {publicationData} from '../lib/blog-publication.mjs';
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,11 +12,10 @@ import {enhanceCustomerContacts,enhanceHomeContacts} from '../lib/contact-channe
 import {renderContactPage} from '../lib/contact-renderer.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'), dist=path.join(root,'public');
-const data=JSON.parse(fs.readFileSync(path.join(root,'content/blog-posts.json'),'utf8'));
+let data=JSON.parse(fs.readFileSync(path.join(root,'content/blog-posts.json'),'utf8'));
 const base=siteOrigin;
 const published=post=>post.status==='published';
 const posts=[...data.posts].sort((a,b)=>Number(published(b))-Number(published(a)));
-const live=posts.filter(published), drafts=posts.filter(post=>!published(post));
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 const absolute=url=>new URL(url,base+'/').href;
@@ -65,6 +65,9 @@ for(const post of posts){
   }else if(post.images.length!==5)throw Error(post.slug+': preserve the five existing draft images.');
 }
 
+// Validate preserved source records above, then select only visible articles.
+data=publicationData(data,{snapshot:blogSnapshotMode});
+const live=data.posts.filter(published),drafts=data.posts.filter(post=>!published(post));
 const count=(category,topic)=>live.filter(p=>p.category===category&&(!topic||p.topic===topic)).length;
 const filters='<div class="blog-filters" aria-label="블로그 분야 선택"><button class="filter" type="button" data-filter="all" aria-pressed="true">전체</button>'+data.categories.map(c=>`<button class="filter" type="button" data-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)}</button>`).join('')+'</div>';
 home=home.replace(/<div class="blog-filters"[^>]*>[\s\S]*?<\/div>/,filters)

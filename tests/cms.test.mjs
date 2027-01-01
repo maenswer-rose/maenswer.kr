@@ -43,7 +43,7 @@ test('owner edits persist, public changes appear, and the daily series publishes
     const setupResult=await request('setup',{setupToken:setup,password:'A secure test password 2026!'});assert.equal(setupResult.status,200);csrf=setupResult.body.csrf;
     assert.match(cookie,/maenswer-editor=/);
     const state=(await request('posts')).body;const {baseData}=await import('../lib/cms-model.mjs');assert.equal(state.posts.length,baseData.posts.length);
-    const post=structuredClone(state.posts.find(p=>p.status==='published'));
+    const post=structuredClone(state.posts.find(p=>p.status==='published'&&p.category==='mindset'));
     post.title+=' · 수정 확인';post.sections[0].paragraphs.push('저장 후 공개 화면에서 확인하는 문장 <script>alert(1)</script>');
     const badCsrf=await request('save',{post,version:state.version},{headers:{'x-cms-csrf':'wrong'}});assert.equal(badCsrf.status,403);
     const crossOrigin=await request('save',{post,version:state.version},{headers:{Origin:'https://wrong.example'}});assert.equal(crossOrigin.status,403);

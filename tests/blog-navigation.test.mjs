@@ -4,15 +4,17 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {baseData,homeTemplate} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
+import {publicationData} from '../lib/blog-publication.mjs';
+const visibleData=publicationData(baseData);
 
 const code=fs.readFileSync(new URL('../public/assets/navigation.js',import.meta.url),'utf8');
 const menus=JSON.parse(code.match(/^const menus=(.*);$/m)[1]);
 const blog=menus.find(m=>m.label==='블로그');
 const root='https://maenswer.kr';
 test('all blog categories and topics link to their matching filtered list and anchor',()=>{
-  assert.equal(blog.items.length,baseData.categories.length+1);
+  assert.equal(blog.items.length,visibleData.categories.length+1);
   assert.equal(blog.items[0][1],'/blog/#blog-posts');
-  for(const [i,c] of baseData.categories.entries()){
+  for(const [i,c] of visibleData.categories.entries()){
     const item=blog.items[i+1],url=new URL(item[1],root);
     assert.equal(item[0],c.label);assert.equal(url.searchParams.get('category'),c.id);
     assert.equal(url.hash,'#blog-posts');assert.equal(item[5].length,c.topics.length);
@@ -23,9 +25,9 @@ test('all blog categories and topics link to their matching filtered list and an
       assert.equal(target.hash,'#blog-posts');
     }
   }
-  const html=renderBlog(baseData,homeTemplate).get('blog/index.html');
+  const html=renderBlog(visibleData,homeTemplate).get('blog/index.html');
   assert.match(html,/id="blog-posts"/);
-  assert.ok(html.includes('/blog/?category=space&amp;topic=virtual#blog-posts'));
+  assert.ok(html.includes('/blog/?category=story&amp;topic=founder#blog-posts'));
 });
 function simulate({desktop=false,initial='https://maenswer.kr/'}={}){
   const header={dataset:{mobileOpen:'true'},contains:()=>true};
@@ -54,9 +56,9 @@ test('mobile menu opens matching category links; focus loss cannot swallow a tou
   // Mobile focusout must not collapse the open group before native link activation.
   group.trigger.setAttribute('aria-expanded','true');group.dropdown.hidden=false;group.listeners.get('focusout')({relatedTarget:null});
   assert.equal(group.trigger.getAttribute('aria-expanded'),'true');assert.equal(group.dropdown.hidden,false);
-  click('/blog/?category=space&topic=virtual#blog-posts');
+  click('/blog/?category=story&topic=founder#blog-posts');
   assert.equal(header.dataset.mobileOpen,'false');
-  assert.deepEqual(navigated,[root+'/blog/?category=space&topic=virtual#blog-posts']);
+  assert.deepEqual(navigated,[root+'/blog/?category=story&topic=founder#blog-posts']);
 });
 test('desktop activation and reselecting the current category use the real destination',()=>{
   const d=simulate({desktop:true});

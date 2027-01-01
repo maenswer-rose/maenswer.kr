@@ -1,4 +1,5 @@
 import {blogSnapshotMode} from '../lib/blog-mode.mjs';
+import {publicationData} from '../lib/blog-publication.mjs';
 import {enhanceSeo,homeDescription} from '../lib/seo.mjs';
 import {loadState,publicData,homeTemplate,slugPattern} from '../lib/cms-model.mjs';
 import {renderBlog} from '../lib/blog-renderer.mjs';
@@ -8,7 +9,7 @@ import {renderNewsPages,newsPages} from '../lib/news-renderer.mjs';
 export default async function handler(req,res){
   try{
     if(req.method!=='GET'&&req.method!=='HEAD'){res.statusCode=405;res.end();return;}
-    const q=query(req),view=q.get('view')||'list',snapshot=blogSnapshotMode&&view!=='news',state=snapshot?{value:{records:{}}}:await loadState(),data=publicData(state.value);
+    const q=query(req),view=q.get('view')||'list',snapshot=blogSnapshotMode&&view!=='news',state=snapshot?{value:{records:{}}}:await loadState(),data=publicationData(publicData(state.value),{snapshot});
     let contents,type='text/html; charset=utf-8';
     if(view==='news'){
       const section=q.get('section'),entry=q.get('entry');
